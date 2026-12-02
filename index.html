@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090b16">
+  <title>TASDONEX — Productivity Workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div id="loader" class="loader">
+  <div class="loader-logo">T</div>
+  <h2>TASDONEX</h2>
+  <p>Organize. Focus. Achieve.</p>
+</div>
+
+<!-- AUTHENTICATION -->
+<section id="authScreen" class="auth-screen hidden">
+  <div class="auth-card glass">
+    <div class="brand"><span class="brand-icon">T</span> TASDONEX</div>
+    <p class="muted">Your productivity starts here.</p>
+
+    <div class="auth-tabs">
+      <button class="active" data-auth="login">Login</button>
+      <button data-auth="register">Register</button>
+      <button data-auth="admin">Admin</button>
+    </div>
+
+    <form id="authForm">
+      <div id="nameField" class="form-group hidden">
+        <label>Full name</label>
+        <input id="authName" placeholder="Your name">
+      </div>
+      <div class="form-group">
+        <label id="emailLabel">Email address</label>
+        <input id="authEmail" type="email" placeholder="name@example.com" required>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <div class="password-wrap">
+          <input id="authPassword" type="password" placeholder="Enter password" required>
+          <button type="button" id="passwordToggle"><i class="fa-regular fa-eye"></i></button>
+        </div>
+      </div>
+      <p id="authError" class="error"></p>
+      <button class="primary-btn full" type="submit" id="authSubmit">Login <i class="fa-solid fa-arrow-right"></i></button>
+    </form>
+    <p class="auth-footer">Developed by <strong>SANTHOSH.R</strong></p>
+  </div>
+</section>
+
+<!-- MAIN APPLICATION -->
+<div id="app" class="app hidden">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><span class="brand-icon">T</span> TASDONEX</div>
+    <div class="side-label">WORKSPACE</div>
+    <nav id="navigation">
+      <button class="nav-link active" data-page="dashboard"><i class="fa-solid fa-grid-2"></i> Dashboard</button>
+      <button class="nav-link" data-page="tasks"><i class="fa-solid fa-list-check"></i> My Tasks</button>
+      <button class="nav-link" data-page="calendar"><i class="fa-regular fa-calendar"></i> Calendar</button>
+      <button class="nav-link" data-page="analytics"><i class="fa-solid fa-chart-pie"></i> Analytics</button>
+      <div class="side-label">PERSONAL</div>
+      <button class="nav-link" data-page="profile"><i class="fa-regular fa-user"></i> Profile</button>
+      <button class="nav-link" data-page="settings"><i class="fa-solid fa-gear"></i> Settings</button>
+      <div id="adminNavigation" class="hidden">
+        <div class="side-label">ADMINISTRATION</div>
+        <button class="nav-link" data-page="admin"><i class="fa-solid fa-shield-halved"></i> Admin Panel</button>
+      </div>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="upgrade-card">
+        <i class="fa-solid fa-rocket"></i>
+        <h4>Stay productive!</h4>
+        <p>Small steps create big achievements.</p>
+      </div>
+      <button id="logoutBtn" class="nav-link logout"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+    </div>
+  </aside>
+
+  <main class="main-area">
+    <header class="topbar">
+      <div class="top-left">
+        <button id="menuBtn" class="icon-btn"><i class="fa-solid fa-bars"></i></button>
+        <div>
+          <h3 id="pageHeading">Dashboard</h3>
+          <p class="muted" id="pageSubheading">Your productivity overview</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <div class="top-search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input id="globalSearch" placeholder="Search tasks...">
+        </div>
+        <button class="icon-btn" id="themeBtn" title="Toggle theme"><i class="fa-regular fa-moon"></i></button>
+        <button class="icon-btn" id="notificationBtn" title="Notifications"><i class="fa-regular fa-bell"></i></button>
+        <button class="user-chip" id="userMenuBtn">
+          <span class="avatar" id="topAvatar">S</span>
+          <span id="topUserName">User</span>
+          <i class="fa-solid fa-chevron-down"></i>
+        </button>
+      </div>
+    </header>
+
+    <div id="pageContent" class="page-content"></div>
+
+    <footer class="watermark">Developed by <strong>SANTHOSH.R</strong> © 2026</footer>
+  </main>
+</div>
+
+<!-- TASK MODAL -->
+<div id="taskModal" class="modal-overlay hidden">
+  <div class="modal glass">
+    <div class="modal-heading">
+      <h2 id="taskModalTitle">Create Task</h2>
+      <button class="icon-btn close-modal" data-close="taskModal"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <form id="taskForm">
+      <input type="hidden" id="taskId">
+      <div class="form-group">
+        <label>Task title *</label>
+        <input id="taskTitle" maxlength="100" placeholder="What needs to be done?" required>
+      </div>
+      <div class="form-group">
+        <label>Description</label>
+        <textarea id="taskDescription" rows="3" placeholder="Add task details..."></textarea>
+      </div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Due date *</label>
+          <input id="taskDate" type="date" required>
+        </div>
+        <div class="form-group">
+          <label>Priority</label>
+          <select id="taskPriority">
+            <option>Low</option><option selected>Medium</option><option>High</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Category</label>
+        <select id="taskCategory">
+          <option>Personal</option><option>Work</option><option>Study</option>
+          <option>Health</option><option>Other</option>
+        </select>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="secondary-btn close-modal" data-close="taskModal">Cancel</button>
+        <button type="submit" class="primary-btn">Save Task</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- CONFIRMATION MODAL -->
+<div id="confirmModal" class="modal-overlay hidden">
+  <div class="modal glass confirm-box">
+    <div class="confirm-icon"><i class="fa-solid fa-trash"></i></div>
+    <h2 id="confirmTitle">Are you sure?</h2>
+    <p id="confirmMessage" class="muted">This action cannot be undone.</p>
+    <div class="modal-actions">
+      <button id="confirmCancel" class="secondary-btn">Cancel</button>
+      <button id="confirmAction" class="danger-btn">Delete</button>
+    </div>
+  </div>
+</div>
+
+<div id="toastContainer" class="toast-container"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
